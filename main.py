@@ -18,13 +18,11 @@ from models import MP_Sampling
 from utils.data_loader import load_data
 import utils.visualization as visualization
 
-
-
 def get_args():
     parser = argparse.ArgumentParser(description="Geo2vec Training Config")
 
     # file_path: where the data is stored in pkl or gpkg format
-    file_path = r'data\merged_buildings_normalized.gpkg'
+    file_path = r'data/entities_hydro.gpkg'
     parser.add_argument('--file_path', type=str, default=file_path)
     # Save file path
     save_path = os.path.splitext(file_path)[0] + '.pth'
@@ -288,7 +286,7 @@ def main():
         print(f'Epoch {epoch + 1}/{epochs}, Loss: {epoch_loss / len(dataloader)}, TEST Loss: {test_epoch_loss}')
 
     entity_embedding = np.concatenate((location_embedding, shape_embedding), axis=-1)
-    np.save(save_file_name.replace('.pth', '_conbine'), entity_embedding)
+    np.save(save_file_name.replace('.pth', '_combine'), entity_embedding)
 
 
 if __name__ == '__main__':
